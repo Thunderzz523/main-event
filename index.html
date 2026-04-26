@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Alternative PNG version (for modern browsers) -->
+    <link rel="icon" type="image/png" href="images/Your_paragraph_text_5 (2).png" sizes="32x32">
+    <link rel="icon" type="image/png" href="images/Your_paragraph_text_5 (2).png" sizes="192x192">
+    <!-- Apple Touch Icon (for iOS devices) -->
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <img src="images/Your_paragraph_text_7.webp" alt="Floating Robot" class="floating-robot">
+
+    
+    <!-- SVG Version (optional, for highest quality) -->
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Things Studio | Games Developments</title>
+    <style>
+        /* ===== BASE STYLES ===== */
+        :root {
+            --primary: #ff5e00; /* Roblox orange */
+            --secondary: #00a8ff; /* Roblox blue */
+            --dark: #1a1a2e;
+            --light: #f1f1f1;
+        }
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark);
+    color: var(--light);
+    overflow-x: hidden;
+    cursor: none;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.animate-on-scroll.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== ANIMATED STATS SECTION ===== */
+.stats-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent 0deg,
+        var(--primary) 180deg,
+        transparent 360deg
+    );
+    animation: rotate 4s linear infinite;
+    z-index: -1;
+}
+
+.stat-item-inner {
+    position: relative;
+    z-index: 2;
+    background: rgba(26, 26, 46, 0.8);
+    border-radius: 10px;
+    padding: 25px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 15px 0;
+}
+
+.stat-label {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.stat-icon {
+    font-size: 2.3rem;
+    margin-bottom: 0;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes rotate {
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor {
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    z-index: 9999;
+    transition: transform 0.1s;
+}
+
+.cursor-follower {
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--secondary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s, width 0.3s, height 0.3s;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    position: fixed;
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0px solid var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 70px; /* Space for fixed nav */
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://media.giphy.com/media/UYBDCJjwOd9Re/giphy.gif') center/cover no-repeat;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+
+
+
+/* ===== ANIMATED TITLE ===== */
+.title {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ff5e00, #00a8ff, #ff5e00);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* ===== GAMES SHOWCASE ===== */
+.games {
+    padding: 100px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.game-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+}
+
+.game-icon {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--primary);
+    margin: 50px 0 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.game-info {
+    padding: 0 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-title {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.game-desc {
+    margin-bottom: 15px;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.play-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-top: auto;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.play-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== SERVICES SECTION ===== */
+.services {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.services-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.service-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    min-height: 280px;
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--primary);
+    background: rgba(255, 94, 0, 0.1);
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    transition: all 0.3s ease;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.service-card p {
+    color: #ccc;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.glow {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    filter: blur(30px);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1);
+    background: rgba(255, 94, 0, 0.2);
+}
+
+.service-card:hover .glow {
+    opacity: 0.3;
+}
+
+.service-card:nth-child(1) .glow { top: -30px; right: -30px; }
+.service-card:nth-child(2) .glow { bottom: -30px; left: -30px; }
+.service-card:nth-child(3) .glow { top: -30px; left: -30px; }
+.service-card:nth-child(4) .glow { bottom: -30px; right: -30px; }
+.service-card:nth-child(5) .glow { top: -30px; left: 50%; }
+.service-card:nth-child(6) .glow { bottom: -30px; left: 50%; }
+
+/* ===== CONTACT SECTION ===== */
+.contact {
+    min-height: 100vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+}
+
+.contact h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: var(--primary);
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.social-btn:hover {
+    transform: translateY(-5px);
+}
+
+.social-btn i {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+.discord-btn {
+    background: linear-gradient(45deg, #5865F2, #7289DA);
+    color: white;
+}
+
+.group-btn {
+    background: linear-gradient(45deg, #e3242b, #ff4757);
+    color: white;
+}
+
+.email-btn {
+    background: linear-gradient(45deg, #00a8ff, #00ffaa);
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+}
+
+/* ===== FLOATING ROBOT ===== */
+.floating-robot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    z-index: 1000;
+    animation: floatRobot 3s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.floating-robot:hover {
+    transform: scale(1.1);
+}
+
+@keyframes floatRobot {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="animate-on-scroll">
+        <div class="nav-logo">
+            <img src="images/Your_paragraph_text_5 (2).png" alt="FcGoofy Logo" class="nav-logo-img">
+            <span>DreamThingsStudio</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#games">Games</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero animate-on-scroll" id="home">
+        <h1 class="title">Dream Things Studio</h1>
+        <p>Professional Roblox Game Development Team</p>
+    </section>
+
+    
+    <section class="stats-section animate-on-scroll">
+        <div class="stat-item" style="display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            <div class="stat-item-inner" style="text-align: center;">
+                <i class="fas fa-gamepad stat-icon"></i>
+                <span class="stat-number" data-count="5">0</span>
+                <span class="stat-label">Games Shipped</span>
+            </div>
+        </div>
+        
+        </div>
+        <div class="stat-item">
+            <div class="stat-item-inner">
+                <i class="fas fa-dollar-sign stat-icon"></i>
+                <span class="stat-number" data-count="95407">0</span>
+                <span class="stat-label">Revenue Generated</span>
+            </div>
+        </div>
+       
+        </div>
+        <div class="stat-item">
+            <div class="stat-item-inner">
+                <i class="fas fa-users stat-icon"></i>
+                <span class="stat-number" data-count="10000">0</span>
+                <span class="stat-label">Active Players</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="games" id="games">
+        
+        <div class="game-card animate-on-scroll">
+            <img src="images/Your_paragraph_text_6.webp" alt="Game 1 Icon" class="game-icon">
+            <div class="game-info">
+                <h3 class="game-title">MONARCH</h3>
+                <p class="game-desc">A Fractured world where ancient bloodlines hold untold power, you are the last heir to a forgotten throne. Wield your destiny as Monarch and command supernatural forces in a war-torn realm where loyalty is rare and betrayal is deadly. Summon legendary allies, uncover buried truths, and rise from exile to rewrite the fate of empires. Will you rule with honor... or with fire?</p>
+                <a href="https://www.roblox.com/games/116346088924268" class="play-btn">Play Now</a>
+            </div>
+        </div>
+
+        
+        <div class="game-card animate-on-scroll">
+            <img src="images/Back_7.png" alt="Game 2 Icon" class="game-icon">
+            <div class="game-info">
+                <h3 class="game-title">Charity Quest</h3>
+                <p class="game-desc">Explore around the map going up to peoples designed stands donating, or even place yours down and you could make some RBX! There will be different event maps that have up to a 50 percent spawn chance to collect insane items to use for game!
+                    -SnowMobile⛷️
+                    -Jetpack🪽
+                    -custom stands🖼️
+                    and many more</p>
+                <a href="https://www.roblox.com/games/" class="play-btn">Play Now</a>
+            </div>
+        </div>
+
+       
+        <div class="game-card animate-on-scroll">
+            <img src="images/Your_paragraph_text_4_1.webp" alt="Game 3 Icon" class="game-icon">
+            <div class="game-info">
+                <h3 class="game-title">Ultimate Speed Racer Sim</h3>
+                <p class="game-desc">In a world where velocity is power and only the fearless survive, racers push beyond the limits of time and physics. Neon cities, sky-bound tracks, and heart-pounding rivalries await. Choose your ride, master insane drifts, and unleash your signature boost in this high-octane anime racer. Every second counts, and only the fastest can claim the title of Ultimate Speed King. Are you ready to leave them in your dust?</p>
+                <a href="https://www.roblox.com/games/126666846431384" class="play-btn">Play Now</a>
+            </div>
+        </div>
+
+        
+        <div class="game-card animate-on-scroll">
+            <img src="images/Capture.PNG" alt="Game 4 Icon" class="game-icon">
+            <div class="game-info">
+                <h3 class="game-title">Anime Tribute</h3>
+                <p class="game-desc">💎Become the strongest Anime teacher grow and feed your units to become the strongest of them all!💪
+                    📌join inside an anime world explore many different maps!🗺️
+                       Summon new and stronger characters find all items to grow your stats and become the strongest!💪💎</p>
+                <a href="https://www.roblox.com/games/122584362924659" class="play-btn">Play Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services animate-on-scroll" id="services">
+        <h2 class="section-title">Our <span>Services</span></h2>
+        <div class="services-container">
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Game Development</h3>
+                    <p>Full Roblox game creation from concept to launch</p>
+                    <div class="glow"></div>
+                </div>
+
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>3D Modeling</h3>
+                    <p>Custom assets and environments for your games</p>
+                    <div class="glow"></div>
+                </div>
+
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Scripting</h3>
+                    <p>Advanced Lua scripting for game mechanics</p>
+                    <div class="glow"></div>
+                </div>
+
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                    <p>Beautiful interfaces for your experiences</p>
+                    <div class="glow"></div>
+                </div>
+
+               
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Game Systems</h3>
+                    <p>Economy, progression, and data systems</p>
+                    <div class="glow"></div>
+                </div>
+
+               
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Consulting</h3>
+                    <p>Expert guidance for your projects</p>
+                    <div class="glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact animate-on-scroll" id="contact">
+        <h2>Join My Community</h2>
+        <div class="social-links">
+            <a href="https://discord.gg/375vrjP2" class="social-btn discord-btn" target="_blank">
+                <i class="fab fa-discord"></i> Discord Server
+            </a>
+            <a href="https://www.roblox.com/communities/33522417/DreamThings-Studios#!/about" class="social-btn group-btn" target="_blank">
+                <i class="fas fa-users"></i> Roblox Group
+            </a>
+        </div>
+        <h3 style="margin-bottom: 20px;">For business inquiries Or Want To Be Hired</h3>
+        <a href="mailto:damiansuper9012axp@gmail.com" class="social-btn email-btn">
+            <i class="fas fa-envelope"></i> Contact Email
+        </a>
+    </section>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = (e.clientX - 15) + 'px';
+                cursorFollower.style.top = (e.clientY - 15) + 'px';
+            }, 100);
+        });
+
+        // Hover effects
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                cursorFollower.style.transform = 'scale(0.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursorFollower.style.transform = 'scale(1)';
+            });
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Animated Number Counter
+        const animateNumbers = () => {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if(count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateNumbers, 1);
+                } else {
+                    counter.innerText = target.toLocaleString();
+                }
+            });
+        };
+
+        const numberObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    numberObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        numberObserver.observe(document.querySelector('.stats-section'));
+    </script>
+</body>
+</html>
